@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nikola | 集客を科学するWEBマーケティング</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark:      '#080C14',
+                            deeper:    '#050810',
+                            card:      '#0F1826',
+                            primary:   '#5B52F0',
+                            secondary: '#00C8E0',
+                            accent:    '#F5A623',
+                            text:      '#F0F2F8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+                    },
+                    animation: {
+                        'spin-slow':    'spin 12s linear infinite',
+                        'float':        'float 6s ease-in-out infinite',
+                        'pulse-slow':   'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite',
+                        'dash':         'dash 3s linear infinite',
+                        'bar-grow-1':   'barGrow1 1.6s ease-out forwards',
+                        'bar-grow-2':   'barGrow2 1.6s ease-out 0.2s forwards',
+                        'bar-grow-3':   'barGrow3 1.6s ease-out 0.4s forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%,100%': { transform: 'translateY(0px)' },
+                            '50%':     { transform: 'translateY(-12px)' },
+                        },
+                        barGrow1: { '0%': { width: '0%' }, '100%': { width: '45%' } },
+                        barGrow2: { '0%': { width: '0%' }, '100%': { width: '80%' } },
+                        barGrow3: { '0%': { width: '0%' }, '100%': { width: '65%' } },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ===== ベーススタイル ===== */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: #080C14;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(91,82,240,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 90% 30%, rgba(0,200,224,0.06) 0%, transparent 60%);
+        }
+
+        /* ===== グラデーションテキスト ===== */
+        .text-gradient {
+            background: linear-gradient(120deg, #A5B4FC 0%, #818CF8 40%, #00C8E0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-accent {
+            background: linear-gradient(120deg, #FCD34D 0%, #F5A623 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-hero {
+            background: linear-gradient(135deg, #C7D2FE 0%, #818CF8 50%, #22D3EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== グロー効果 ===== */
+        .glow-primary  { box-shadow: 0 0 60px -15px rgba(91,82,240,0.4); }
+        .glow-cyan     { box-shadow: 0 0 60px -15px rgba(0,200,224,0.25); }
+        .glow-accent   { box-shadow: 0 0 60px -15px rgba(245,166,35,0.25); }
+
+        /* ===== ガラスカード ===== */
+        .glass-card {
+            background: rgba(15,24,38,0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+        }
+        .glass-card-hover:hover {
+            background: rgba(20,32,52,0.8);
+            border-color: rgba(91,82,240,0.35);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px -12px rgba(91,82,240,0.25);
+        }
+
+        /* ===== セクション区切りライン ===== */
+        .section-divider {
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* ===== スクロールフェードイン ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
+                        transform 0.9s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
+                        transform 0.9s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
+                        transform 0.9s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== ノイズテクスチャオーバーレイ ===== */
+        .noise-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* ===== SVGアニメーション ===== */
+        @keyframes dashAnim {
+            to { stroke-dashoffset: -200; }
+        }
+        .svg-dash-anim {
+            stroke-dasharray: 8 8;
+            animation: dashAnim 8s linear infinite;
+        }
+        @keyframes orbitAnim {
+            from { transform: rotate(0deg) translateX(90px) rotate(0deg); }
+            to   { transform: rotate(360deg) translateX(90px) rotate(-360deg); }
+        }
+        .orbit-dot {
+            animation: orbitAnim 8s linear infinite;
+            transform-origin: 200px 200px;
+        }
+
+        /* ===== スクロールインジケーター ===== */
+        @keyframes scrollDown {
+            0%   { transform: translateY(0); opacity: 1; }
+            80%  { transform: translateY(10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 0; }
+        }
+        .scroll-dot { animation: scrollDown 2s ease-in-out infinite; }
+
+        /* ===== ナビゲーションリンク下線アニメーション ===== */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #5B52F0, #00C8E0);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ===== ストレングスカード番号 ===== */
+        .strength-num {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== バーアニメーション（強みセクション） ===== */
+        .bar-anim-1 { width: 0; }
+        .bar-anim-2 { width: 0; }
+        .bar-anim-3 { width: 0; }
+        .bars-active .bar-anim-1 { animation: barGrow1 1.6s ease-out forwards; }
+        .bars-active .bar-anim-2 { animation: barGrow2 1.6s ease-out 0.2s forwards; }
+        .bars-active .bar-anim-3 { animation: barGrow3 1.6s ease-out 0.4s forwards; }
+
+        @keyframes barGrow1 { from { width: 0 } to { width: 45% } }
+        @keyframes barGrow2 { from { width: 0 } to { width: 80% } }
+        @keyframes barGrow3 { from { width: 0 } to { width: 65% } }
+
+        /* ===== ヒーロー数字カウントアップ ===== */
+        .stat-number { font-variant-numeric: tabular-nums; }
+
+        /* ===== セクションラベル ===== */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #00C8E0;
+        }
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: currentColor;
+        }
+    </style>
+</head>
+
+<body class="text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-brand-primary/40 selection:text-white">
+
+    <!-- ===== 背景装飾（固定グロー） ===== -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute top-[-10%] left-[15%] w-[700px] h-[700px] bg-brand-primary/8 rounded-full blur-[140px]"></div>
+        <div class="absolute top-[40%] right-[-5%] w-[600px] h-[600px] bg-brand-secondary/5 rounded-full blur-[160px]"></div>
+        <div class="absolute bottom-[10%] left-[-5%] w-[500px] h-[500px] bg-brand-accent/4 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- ===== ヘッダーナビゲーション ===== -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- ロゴ -->
+            <a href="#" class="flex items-center gap-3 group" aria-label="nikola トップへ">
+                <div class="relative w-10 h-10 flex items-center justify-center bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <span class="text-white font-extrabold text-xl font-mono relative z-10">n</span>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                </div>
+                <span class="text-white font-bold text-2xl tracking-[0.2em] uppercase font-mono">nikola</span>
+            </a>
+
+            <!-- デスクトップナビ -->
+            <nav class="hidden md:flex items-center gap-10 text-xs font-semibold tracking-[0.15em]" aria-label="メインナビゲーション">
+                <a href="#about"     class="nav-link text-gray-400 hover:text-white transition-colors duration-200">CONCEPT</a>
+                <a href="#services"  class="nav-link text-gray-400 hover:text-white transition-colors duration-200">SERVICES</a>
+                <a href="#strengths" class="nav-link text-gray-400 hover:text-white transition-colors duration-200">STRENGTHS</a>
+                <a href="#profile"   class="nav-link text-gray-400 hover:text-white transition-colors duration-200">LEADER</a>
+                <a href="#overview"  class="nav-link text-gray-400 hover:text-white transition-colors duration-200">OVERVIEW</a>
+            </nav>
+
+            <!-- モバイルメニューボタン -->
+            <button id="menu-btn" class="md:hidden text-white hover:text-brand-secondary transition-colors duration-200 p-2" aria-label="メニューを開く">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== モバイルドロワーメニュー ===== -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-deeper/97 backdrop-blur-xl z-40 flex flex-col justify-center items-center gap-8 text-lg font-semibold tracking-[0.2em] -translate-y-full transition-transform duration-500 md:hidden">
+        <button id="close-btn" class="absolute top-6 right-6 text-white hover:text-brand-secondary transition-colors p-2" aria-label="メニューを閉じる">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <a href="#about"     class="hover:text-brand-secondary transition-colors duration-200 py-2">CONCEPT</a>
+        <a href="#services"  class="hover:text-brand-secondary transition-colors duration-200 py-2">SERVICES</a>
+        <a href="#strengths" class="hover:text-brand-secondary transition-colors duration-200 py-2">STRENGTHS</a>
+        <a href="#profile"   class="hover:text-brand-secondary transition-colors duration-200 py-2">LEADER</a>
+        <a href="#overview"  class="hover:text-brand-secondary transition-colors duration-200 py-2">OVERVIEW</a>
+    </div>
+
+    <!-- ===== ヒーローセクション ===== -->
+    <section class="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden">
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10 w-full">
+
+            <!-- テキストコンテンツ -->
+            <div class="lg:col-span-7 flex flex-col items-start space-y-10">
+
+                <!-- バッジ -->
+                <div class="inline-flex items-center gap-2.5 bg-brand-primary/10 border border-brand-primary/25 text-indigo-300 px-5 py-2.5 rounded-full text-[11px] font-bold tracking-[0.18em] uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+                    Web Marketing Specialist
+                </div>
+
+                <!-- メインキャッチコピー -->
+                <div class="space-y-2">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight">
+                        その価値に、
+                    </h1>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight">
+                        <span class="text-gradient-hero">正しい光</span><span class="text-white">を当てる。</span>
+                    </h1>
+                </div>
+
+                <!-- サブコピー -->
+                <p class="text-base sm:text-lg text-gray-400 max-w-lg leading-[1.9] font-light">
+                    磨き抜かれたWEBマーケティングと、実証された集客戦略。
+                    nikola（ニコラ）は、感覚に頼らない<span class="text-white font-medium">「科学的なアプローチ」</span>で、
+                    企業や個人事業主様の事業拡大を力強くドライブします。
+                </p>
+
+                <!-- 区切りライン -->
+                <div class="w-20 h-px bg-gradient-to-r from-brand-primary via-brand-secondary to-transparent"></div>
+
+                <!-- KPIスタッツ -->
+                <div class="grid grid-cols-3 gap-8 pt-2 w-full max-w-sm">
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white stat-number">
+                            94.8<span class="text-brand-secondary text-sm font-bold ml-0.5">%</span>
+                        </div>
+                        <div class="text-[11px] text-gray-500 font-medium tracking-wide">集客改善満足度</div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white stat-number">
+                            3.2<span class="text-brand-secondary text-sm font-bold ml-0.5">倍</span>
+                        </div>
+                        <div class="text-[11px] text-gray-500 font-medium tracking-wide">平均CVR向上率</div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white stat-number">
+                            24<span class="text-brand-secondary text-sm font-bold ml-0.5">h</span>
+                        </div>
+                        <div class="text-[11px] text-gray-500 font-medium tracking-wide">伴走スピード対応</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：グラフィックビジュアル -->
+            <div class="lg:col-span-5 relative flex justify-center items-center w-full">
+                <div class="relative w-full max-w-[420px] aspect-square animate-float">
+
+                    <!-- メインカード -->
+                    <div class="absolute inset-0 glass-card rounded-3xl glow-primary overflow-hidden noise-overlay">
+                        <svg viewBox="0 0 400 400" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="grid-hero" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+                                </pattern>
+                                <linearGradient id="curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%"   stop-color="#5B52F0"/>
+                                    <stop offset="100%" stop-color="#00C8E0"/>
+                                </linearGradient>
+                                <linearGradient id="curve-grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%"   stop-color="#5B52F0" stop-opacity="0"/>
+                                    <stop offset="100%" stop-color="#00C8E0" stop-opacity="0.15"/>
+                                </linearGradient>
+                                <filter id="glow-filter">
+                                    <feGaussianBlur stdDeviation="8" result="blur"/>
+                                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                                <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%"   stop-color="#5B52F0" stop-opacity="0.15"/>
+                                    <stop offset="100%" stop-color="transparent"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- グリッド背景 -->
+                            <rect width="400" height="400" fill="url(#grid-hero)"/>
+                            <!-- 中央グロー -->
+                            <circle cx="200" cy="200" r="200" fill="url(#center-glow)"/>
+
+                            <!-- 軌道リング -->
+                            <circle cx="200" cy="200" r="145" stroke="rgba(255,255,255,0.04)" stroke-width="1" class="svg-dash-anim"/>
+                            <circle cx="200" cy="200" r="95"  stroke="rgba(91,82,240,0.18)"   stroke-width="1"/>
+                            <circle cx="200" cy="200" r="50"  stroke="rgba(0,200,224,0.12)"   stroke-width="1"/>
+
+                            <!-- 上昇カーブ（塗りつぶし） -->
+                            <path d="M 50 330 Q 130 300 200 195 T 350 90 L 350 400 L 50 400 Z" fill="url(#curve-grad2)"/>
+                            <!-- 上昇カーブ（ライン） -->
+                            <path d="M 50 330 Q 130 300 200 195 T 350 90" stroke="url(#curve-grad)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow-filter)"/>
+
+                            <!-- データポイント -->
+                            <circle cx="200" cy="195" r="10" fill="rgba(0,200,224,0.15)"/>
+                            <circle cx="200" cy="195" r="6"  fill="#00C8E0" filter="url(#glow-filter)"/>
+                            <circle cx="200" cy="195" r="10" fill="rgba(0,200,224,0.3)" class="animate-ping" style="animation-duration:2.5s;"/>
+
+                            <circle cx="350" cy="90"  r="12" fill="rgba(245,166,35,0.15)"/>
+                            <circle cx="350" cy="90"  r="7"  fill="#F5A623" filter="url(#glow-filter)"/>
+
+                            <!-- 接続ライン -->
+                            <line x1="200" y1="200" x2="350" y2="90"  stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
+                            <line x1="200" y1="200" x2="100" y2="300" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
+
+                            <!-- 軌道上の周回ドット -->
+                            <g class="orbit-dot">
+                                <circle cx="200" cy="110" r="5" fill="#5B52F0" filter="url(#glow-filter)"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 装飾バッジ（右下） -->
+                    <div class="absolute bottom-5 right-5 glass-card px-4 py-3 rounded-2xl flex items-center gap-3">
+                        <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Analysis</div>
+                            <div class="text-xs text-white font-semibold">リアルタイム最適化</div>
+                        </div>
+                    </div>
+
+                    <!-- 装飾バッジ（左上） -->
+                    <div class="absolute top-5 left-5 glass-card px-3 py-2 rounded-xl flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-[10px] text-gray-400 font-mono">LIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+            <span class="text-[9px] tracking-[0.25em] text-gray-600 uppercase font-semibold">Scroll</span>
+            <div class="w-5 h-9 border border-gray-700 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-brand-secondary rounded-full scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== コンセプトセクション ===== -->
+    <section id="about" class="py-28 relative section-divider overflow-hidden">
+        <!-- 背景装飾 -->
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-brand-card/15 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+
+                <!-- 左側：ブランドコアカード -->
+                <div class="lg:col-span-5 reveal-left">
+                    <div class="relative">
+                        <div class="w-full aspect-[4/5] glass-card rounded-3xl p-10 flex flex-col justify-between glow-primary overflow-hidden noise-overlay">
+
+                            <!-- 背景装飾 -->
+                            <div class="absolute top-0 right-0 w-48 h-48 bg-brand-primary/15 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                            <!-- アイコン -->
+                            <div class="w-14 h-14 bg-indigo-500/10 text-indigo-400 flex items-center justify-center rounded-2xl border border-indigo-500/20 relative z-10">
+                                <i data-lucide="compass" class="w-7 h-7"></i>
+                            </div>
+
+                            <!-- テキスト -->
+                            <div class="space-y-5 relative z-10">
+                                <p class="text-2xl font-extrabold text-white leading-snug">
+                                    感覚的な「なんとなく」を、<br>
+                                    強固な「集客の仕組み」に変える
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    素晴らしい技術やサービスがあっても、ターゲットに届かなければ存在しないのと同じです。私たちはそのギャップを埋めるマーケティングエンジンです。
+                                </p>
+                            </div>
+
+                            <!-- ステータスバー -->
+                            <div class="space-y-2 relative z-10">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-gray-400">戦略適合率</span>
+                                    <span class="text-brand-secondary">98%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="h-full w-[98%] bg-gradient-to-r from-brand-primary to-brand-secondary rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：コンセプトテキスト -->
+                <div class="lg:col-span-7 space-y-10 reveal-right" style="transition-delay:150ms;">
+                    <div class="space-y-4">
+                        <span class="section-label">Philosophy</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                            集客を、誰もが再現可能な<br>
+                            「科学」へと昇華させる
+                        </h2>
+                        <div class="w-16 h-px bg-gradient-to-r from-brand-secondary to-transparent"></div>
+                    </div>
+
+                    <div class="space-y-6 text-gray-400 leading-[1.95] text-[15px]">
+                        <p>
+                            WEB上には無数の情報があふれ、かつてないほど「自社の価値を見つけてもらうこと」が困難になっています。ただ美しいホームページを作るだけ、ただ広告を出すだけでは、一過性の成果で終わってしまいます。
+                        </p>
+                        <p>
+                            「nikola」は、徹底した現状分析から、ペルソナ（顧客像）の精密な設計、そしてユーザー行動に基づいたファネルの構築まで、すべての施策をデータに基づいて設計します。
+                        </p>
+                        <p>
+                            私たちは、一時的なブームを作る仕掛け人ではありません。あなたにとって最も大切な見込み客が、必然的にあなたのもとへ集まり続ける<span class="text-white font-medium">「持続可能な集客システム」</span>を、あなたのパートナーとして共に構築します。
+                        </p>
+                    </div>
+
+                    <!-- 特徴アイテム -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="flex gap-4 items-start p-5 glass-card rounded-2xl">
+                            <div class="flex-shrink-0 w-10 h-10 bg-indigo-500/10 text-indigo-400 flex items-center justify-center rounded-xl border border-indigo-500/15">
+                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1.5">データファースト設計</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">直感ではなく、確かな競合・市場調査のデータから導く最適解。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start p-5 glass-card rounded-2xl">
+                            <div class="flex-shrink-0 w-10 h-10 bg-cyan-500/10 text-cyan-400 flex items-center justify-center rounded-xl border border-cyan-500/15">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1.5">一貫した伴走サポート</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">企画立案からリリース後の検証まで、同じ視座で事業にコミット。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== サービスセクション ===== -->
+    <section id="services" class="py-28 relative section-divider">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+            <!-- セクションタイトル -->
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-5 reveal">
+                <span class="section-label justify-center">Core Services</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">事業成長を加速する集客メニュー</h2>
+                <div class="w-14 h-px bg-gradient-to-r from-transparent via-brand-primary to-transparent mx-auto"></div>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                    WEB上の認知拡大からリード獲得、リピート施策まで、<br>
+                    あらゆるフェーズの課題を解決へと導きます。
+                </p>
+            </div>
+
+            <!-- サービスカードグリッド -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+                <!-- サービス1 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between reveal" style="transition-delay:0ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-13 h-13 w-12 h-12 bg-indigo-500/10 text-indigo-400 flex items-center justify-center rounded-2xl border border-indigo-500/15 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                                <i data-lucide="target" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-5xl font-mono font-black text-white/[0.04] select-none">01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                            WEBマーケティング<br>総合戦略設計
+                        </h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            現状分析・競合リサーチを基に、最短距離で成果を出すための「集客ロードマップ」を策定。ブレない基盤を設計します。
+                        </p>
+                    </div>
+                    <div class="border-t border-white/[0.06] pt-6 mt-8">
+                        <ul class="space-y-2.5 text-xs text-gray-500">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                ペルソナ（理想顧客）の解像度化
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                カスタマージャーニーマップの構築
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                予算配分の完全な最適化
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- サービス2（フィーチャードカード） -->
+                <div class="relative glass-card-hover rounded-3xl p-8 flex flex-col justify-between reveal overflow-hidden" style="transition-delay:100ms; background: linear-gradient(145deg, rgba(15,24,38,0.8) 0%, rgba(91,82,240,0.08) 100%); border: 1px solid rgba(91,82,240,0.2);">
+                    <!-- 上部グロー -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-brand-primary to-transparent"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-12 h-12 bg-cyan-500/10 text-cyan-400 flex items-center justify-center rounded-2xl border border-cyan-500/15">
+                                <i data-lucide="activity" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-5xl font-mono font-black text-white/[0.04] select-none">02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                            高成約率<br>ランディングページ設計
+                        </h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            集客のゴールとなるLPやWEBサイトの「ストーリー構造」を設計。離脱を防ぎ、訪問者を確実に顧客へと変化させます。
+                        </p>
+                    </div>
+                    <div class="border-t border-white/[0.06] pt-6 mt-8">
+                        <ul class="space-y-2.5 text-xs text-gray-500">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                行動経済学を応用した原稿設計
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                導線設計（UX/UI設計方針）
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-secondary flex-shrink-0"></i>
+                                LPO（ランディングページ最適化）分析
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- サービス3 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between reveal" style="transition-delay:200ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-12 h-12 bg-amber-500/10 text-amber-400 flex items-center justify-center rounded-2xl border border-amber-500/15">
+                                <i data-lucide="line-chart" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-5xl font-mono font-black text-white/[0.04] select-none">03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                            高精度リスティング・<br>SNS広告運用
+                        </h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Google/Yahoo!検索広告から、Meta（Instagram/Facebook）やX（旧Twitter）などの各種SNS広告を、限られた予算で最大限に機能させます。
+                        </p>
+                    </div>
+                    <div class="border-t border-white/[0.06] pt-6 mt-8">
+                        <ul class="space-y-2.5 text-xs text-gray-500">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent flex-shrink-0"></i>
+                                超ピンポイントなオーディエンス指定
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent flex-shrink-0"></i>
+                                週次での徹底的なABテスト運用
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent flex-shrink-0"></i>
+                                わかりやすい成果進捗レポート
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 強みセクション ===== -->
+    <section id="strengths" class="py-28 relative section-divider overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-card/10 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+
+                <!-- 左側：強みテキスト -->
+                <div class="lg:col-span-7 space-y-12 reveal-left">
+                    <div class="space-y-4">
+                        <span class="section-label">Our Strengths</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                            nikolaが選ばれ、<br>
+                            結果を出す「3つの強み」
+                        </h2>
+                        <div class="w-16 h-px bg-gradient-to-r from-brand-secondary to-transparent"></div>
+                    </div>
+
+                    <div class="space-y-8">
+
+                        <!-- 強み1 -->
+                        <div class="flex gap-5 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand-primary/10 text-brand-primary flex items-center justify-center rounded-2xl border border-brand-primary/20 font-bold font-mono text-sm strength-num group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">01</div>
+                            <div class="space-y-2 pt-1">
+                                <h3 class="text-white font-bold text-lg leading-snug">「仕組み化」による、終わらない集客力の提供</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    一過性の「認知度向上」ではなく、問い合わせや購買行動に至るまでの導線（ファネル）を最適化。寝ている間でも見込み顧客を惹きつけ続ける仕組みを形にします。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 区切り -->
+                        <div class="w-full h-px bg-white/[0.04]"></div>
+
+                        <!-- 強み2 -->
+                        <div class="flex gap-5 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand-secondary/10 text-brand-secondary flex items-center justify-center rounded-2xl border border-brand-secondary/20 font-bold font-mono text-sm strength-num group-hover:bg-brand-secondary group-hover:text-brand-dark transition-all duration-300">02</div>
+                            <div class="space-y-2 pt-1">
+                                <h3 class="text-white font-bold text-lg leading-snug">松丸自身の、全プロセス責任コミットメント</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    大手代理店のように「契約後は新人へ丸投げ」ということがありません。戦略設計からコピーライティング、広告のチューニングまで、代表・松丸自らがすべて直接責任を持って推進します。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 区切り -->
+                        <div class="w-full h-px bg-white/[0.04]"></div>
+
+                        <!-- 強み3 -->
+                        <div class="flex gap-5 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand-accent/10 text-brand-accent flex items-center justify-center rounded-2xl border border-brand-accent/20 font-bold font-mono text-sm strength-num group-hover:bg-brand-accent group-hover:text-brand-dark transition-all duration-300">03</div>
+                            <div class="space-y-2 pt-1">
+                                <h3 class="text-white font-bold text-lg leading-snug">スモールビジネスに最適化された無駄のない設計</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    予算規模を抑えつつ最大の費用対効果を出す「個人事業主・中小企業に寄り添った泥臭いアプローチ」が得意です。不必要な広告予算の消化は一切提案いたしません。
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 右側：アナリティクスUIグラフィック -->
+                <div class="lg:col-span-5 flex justify-center items-center reveal-right" style="transition-delay:150ms;">
+                    <div id="analytics-card" class="relative w-full max-w-sm glass-card rounded-3xl p-7 glow-cyan flex flex-col gap-6 overflow-hidden noise-overlay">
+
+                        <!-- ウィンドウバー -->
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                            </div>
+                            <span class="text-[10px] font-mono text-gray-600">nikola_analytics.json</span>
+                        </div>
+
+                        <!-- バーグラフ -->
+                        <div class="space-y-5">
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">無駄な広告費用の削減率</span>
+                                    <span class="text-brand-secondary font-bold font-mono">-45%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="bar-anim-1 h-full bg-gradient-to-r from-brand-secondary/70 to-brand-secondary rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">広告クリエイティブCVR</span>
+                                    <span class="text-brand-primary font-bold font-mono">+210%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="bar-anim-2 h-full bg-gradient-to-r from-brand-primary/70 to-brand-primary rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">検索流入（オーガニック）成長</span>
+                                    <span class="text-brand-accent font-bold font-mono">+180%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="bar-anim-3 h-full bg-gradient-to-r from-brand-accent/70 to-brand-accent rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- フッター -->
+                        <div class="bg-white/[0.025] border border-white/[0.05] rounded-xl p-3 flex items-center justify-between">
+                            <span class="text-[11px] text-gray-500 font-mono">最新計測データ</span>
+                            <span class="text-xs text-white font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                正常に稼働中
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 代表者プロフィールセクション ===== -->
+    <section id="profile" class="py-28 relative section-divider overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-brand-card/15 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-14 items-center">
+
+                <!-- 左側：プロフィール -->
+                <div class="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-7 reveal-left">
+
+                    <!-- アブストラクトシンボル -->
+                    <div class="relative w-28 h-28">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-primary via-brand-secondary to-brand-accent p-[2px] animate-spin-slow">
+                            <div class="w-full h-full bg-brand-dark rounded-full flex items-center justify-center">
+                                <span class="text-2xl font-black text-white tracking-widest font-mono">YM</span>
+                            </div>
+                        </div>
+                        <!-- 外側グロー -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-primary/20 to-brand-secondary/20 blur-xl -z-10"></div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-[10px] text-brand-secondary font-bold tracking-[0.2em] uppercase">Representative Profile</div>
+                        <h3 class="text-2xl font-bold text-white tracking-wide mt-2">松丸 佑介</h3>
+                        <p class="text-xs text-gray-500 font-mono tracking-widest">YUSUKE MATSUMARU</p>
+                    </div>
+
+                    <div class="text-sm text-gray-400 space-y-0.5 font-light">
+                        <p>nikola 代表 /</p>
+                        <p>集客アーキテクト</p>
+                    </div>
+                </div>
+
+                <!-- 右側：代表メッセージ -->
+                <div class="md:col-span-8 space-y-7 reveal-right" style="transition-delay:150ms;">
+                    <i data-lucide="quote" class="w-12 h-12 text-indigo-500/15 rotate-180"></i>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+                        「想いがあるからこそ、<br>
+                        その価値を正しく世の中へ繋ぎたい」
+                    </h3>
+
+                    <div class="space-y-5 text-gray-400 leading-[1.95] text-[15px]">
+                        <p>
+                            世の中には、まだスポットライトが当てられていない素晴らしいビジネス、情熱を持った経営者や事業主様がたくさんいらっしゃいます。
+                        </p>
+                        <p>
+                            私たちの使命は、その卓越した価値に、WEBマーケティングという「正しい光」を当てることです。マーケティングは単なる集客のノウハウではなく、本質的な魅力を最も必要としている人へ正確に届ける手段です。
+                        </p>
+                        <p>
+                            nikolaは、すべての事業に秘められた「可能性」の最大化に向けて、戦略から実行まで一つ一つ徹底的に磨き上げ、一過性の数字ではない<span class="text-white font-medium">「事業の確かな前進」</span>を全力でサポートすることをお約束いたします。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 事業所概要セクション ===== -->
+    <section id="overview" class="py-28 relative section-divider">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+
+            <!-- セクションタイトル -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-5 reveal">
+                <span class="section-label justify-center" style="color: #F5A623;">Information</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">事業所概要</h2>
+                <div class="w-12 h-px bg-gradient-to-r from-transparent via-brand-accent to-transparent mx-auto"></div>
+            </div>
+
+            <!-- 概要テーブル -->
+            <div class="glass-card rounded-3xl p-8 sm:p-12 glow-cyan reveal overflow-hidden noise-overlay">
+                <dl class="divide-y divide-white/[0.05]">
+
+                    <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-6 items-baseline">
+                        <dt class="text-xs font-bold text-gray-500 tracking-[0.15em] uppercase">屋号</dt>
+                        <dd class="mt-2 sm:mt-0 text-sm text-white font-bold sm:col-span-2 tracking-[0.2em] uppercase font-mono">nikola</dd>
+                    </div>
+
+                    <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-6 items-baseline">
+                        <dt class="text-xs font-bold text-gray-500 tracking-[0.15em] uppercase">代表者</dt>
+                        <dd class="mt-2 sm:mt-0 text-sm text-white font-semibold sm:col-span-2">松丸 佑介</dd>
+                    </div>
+
+                    <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-6 items-start">
+                        <dt class="text-xs font-bold text-gray-500 tracking-[0.15em] uppercase pt-0.5">事業内容</dt>
+                        <dd class="mt-2 sm:mt-0 text-sm text-gray-400 sm:col-span-2 space-y-2 leading-relaxed">
+                            <p>WEBマーケティング集客戦略設計</p>
+                            <p>ランディングページ構成・設計</p>
+                            <p>インターネット広告運用・最適化</p>
+                        </dd>
+                    </div>
+
+                    <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-6 items-baseline">
+                        <dt class="text-xs font-bold text-gray-500 tracking-[0.15em] uppercase">所在地</dt>
+                        <dd class="mt-2 sm:mt-0 text-sm text-gray-400 sm:col-span-2 leading-relaxed">
+                            〒277-0812<br>
+                            千葉県柏市花野井
+                        </dd>
+                    </div>
+
+                </dl>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="section-divider py-14 relative overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-deeper/60 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+
+            <!-- ロゴ＋コピーライト -->
+            <div class="flex flex-col items-center md:items-start gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 flex items-center justify-center bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-lg shadow-md">
+                        <span class="text-white font-extrabold text-sm font-mono">n</span>
+                    </div>
+                    <span class="text-white font-bold tracking-[0.2em] uppercase text-lg font-mono">nikola</span>
+                </div>
+                <p class="text-[11px] text-gray-600 font-medium">© 2026 nikola. All rights reserved.</p>
+            </div>
+
+            <!-- フッターナビ -->
+            <nav class="flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-[11px] font-semibold tracking-[0.15em] text-gray-600" aria-label="フッターナビゲーション">
+                <a href="#about"     class="hover:text-white transition-colors duration-200">CONCEPT</a>
+                <a href="#services"  class="hover:text-white transition-colors duration-200">SERVICES</a>
+                <a href="#strengths" class="hover:text-white transition-colors duration-200">STRENGTHS</a>
+                <a href="#profile"   class="hover:text-white transition-colors duration-200">LEADER</a>
+                <a href="#overview"  class="hover:text-white transition-colors duration-200">OVERVIEW</a>
+            </nav>
+
+        </div>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // Lucideアイコン初期化
+        lucide.createIcons();
+
+        // ===== モバイルメニュー =====
+        const menuBtn    = document.getElementById('menu-btn');
+        const closeBtn   = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks  = mobileMenu.querySelectorAll('a');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-y-full');
+        });
+
+        const closeMenu = () => mobileMenu.classList.add('-translate-y-full');
+        closeBtn.addEventListener('click', closeMenu);
+        menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ===== ヘッダースクロール変化 =====
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                header.style.background    = 'rgba(8,12,20,0.92)';
+                header.style.backdropFilter = 'blur(24px)';
+                header.style.borderBottom  = '1px solid rgba(255,255,255,0.06)';
+                header.style.boxShadow     = '0 4px 40px rgba(0,0,0,0.4)';
+            } else {
+                header.style.background    = 'transparent';
+                header.style.backdropFilter = 'none';
+                header.style.borderBottom  = 'none';
+                header.style.boxShadow     = 'none';
+            }
+        }, { passive: true });
+
+        // ===== スクロールアニメーション（Intersection Observer） =====
+        const revealClasses = ['.reveal', '.reveal-left', '.reveal-right'];
+        const allRevealEls  = document.querySelectorAll(revealClasses.join(','));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target); // 一度発火したら解除
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+        allRevealEls.forEach(el => revealObserver.observe(el));
+
+        // ===== バーアニメーション（強みセクション） =====
+        const analyticsCard = document.getElementById('analytics-card');
+        if (analyticsCard) {
+            const barObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        analyticsCard.classList.add('bars-active');
+                        barObserver.unobserve(analyticsCard);
+                    }
+                });
+            }, { threshold: 0.3 });
+            barObserver.observe(analyticsCard);
+        }
+    </script>
+</body>
+</html>
